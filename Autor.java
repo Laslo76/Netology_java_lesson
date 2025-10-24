@@ -3,7 +3,7 @@ public class Autor {
     public String surname;
     public short rating;
 
-    public Autor (String name, String surname, short rating) {
+    public Autor(String name, String surname, short rating) {
         this.name = name;
         this.surname = surname;
         this.rating = rating;

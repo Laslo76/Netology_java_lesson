@@ -12,30 +12,15 @@ public class Book {
     }
 
 
-    boolean isbig(){
+    boolean isBig() {
         return pages > 500;
     }
 
-    boolean maches(String word) {
-        String baseSearch = title+autor.name+autor.surname;
-        boolean resaulSearch = false;
-        for (int i = 0; i < baseSearch.length(); i++) {
-            boolean flag = true;
-            for (int j = 0; j < word.length(); ++j) {
-                int ii = i + j;
-                flag = ii <= baseSearch.length() && baseSearch.charAt(ii) == word.charAt(j);
-                if (!flag) break;
-            }
-            if (flag) {
-                resaulSearch = flag;
-                break;
-            }
-        }
-
-        return resaulSearch;
+    boolean matches(String word) {
+        return title.contains(word) || autor.name.contains(word) || autor.surname.contains(word);
     }
 
     int estimatePrice() {
-        return Math.max((int)Math.floor(pages * 3 * Math.sqrt(autor.rating)), 250);
+        return Math.max((int) Math.floor(pages * 3 * Math.sqrt(autor.rating)), 250);
     }
 }
